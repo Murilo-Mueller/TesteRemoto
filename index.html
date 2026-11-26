@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro de Motores | Projeto CentroWEG - SENAI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="container">
+            <span class="badge">SENAI • CentroWEG • Jaraguá do Sul - SC</span>
+            <h1>Sistema de Cadastro de Motores em Python</h1>
+            <p class="subtitulo">Documentação técnica do algoritmo monolítico desenvolvido para testes de lógica de programação.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Seção de Contexto / Local -->
+        <section class="card destaque-local">
+            <h2>Sobre o Projeto e Ambiente de Desenvolvimento</h2>
+            <p>
+                Este projeto foi desenvolvido durante as atividades de formação técnica no <strong>SENAI</strong>, 
+                realizadas nas dependências do <strong>CentroWEG</strong>, localizado em <strong>Jaraguá do Sul - SC</strong>.
+            </p>
+            <p>
+                O objetivo da aplicação é simular o gerenciamento básico de motores elétricos (como modelo, potência em CV, tensão e RPM) 
+                utilizando apenas recursos nativos da linguagem Python, sem dependência de bancos de dados externos.
+            </p>
+        </section>
+
+        <!-- Seção de Explicação da Arquitetura -->
+        <section class="card">
+            <h2>Como o Código Funciona</h2>
+            <div class="grid-explicacao">
+                <div class="item-explicacao">
+                    <h3>1. Armazenamento em Memória</h3>
+                    <p>Utiliza uma lista (<code>motores = []</code>) atuando como array principal para armazenar dicionários, onde cada dicionário representa um motor individual.</p>
+                </div>
+                <div class="item-explicacao">
+                    <h3>2. Identificação Automática</h3>
+                    <p>Uma variável global (<code>proximo_id</code>) gera códigos únicos sequenciais a cada novo registro, evitando duplicidade nos testes.</p>
+                </div>
+                <div class="item-explicacao">
+                    <h3>3. Modularização com Funções</h3>
+                    <p>O código foi dividido em funções específicas para cada operação: <code>cadastrar_motor()</code>, <code>listar_motores()</code>, <code>buscar_motor()</code> e <code>excluir_motor()</code>.</p>
+                </div>
+                <div class="item-explicacao">
+                    <h3>4. Menu Interativo e Tratamento</h3>
+                    <p>Um laço <code>while True</code> mantém o sistema ativo no terminal, usando blocos <code>try/except</code> para impedir falhas caso o usuário digite texto em campos numéricos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção com o Código Fonte -->
+        <section class="card">
+            <h2>Código-Fonte Monolítico (<code>cadastro_motores.py</code>)</h2>
+            <p class="descricao-codigo">Abaixo está a implementação completa em arquivo único:</p>
+            <pre><code>motores = []
+proximo_id = 1
+
+def cadastrar_motor():
+    global proximo_id
+    print("\n--- CADASTRAR NOVO MOTOR ---")
+    modelo = input("Modelo do motor (ex: WEG W22): ")
+    potencia = input("Potência em CV (ex: 5.0): ")
+    tensao = input("Tensão em Volts (ex: 220/380V): ")
+    rpm = input("Rotação em RPM (ex: 1750): ")
+
+    motor = {
+        "id": proximo_id,
+        "modelo": modelo,
+        "potencia": potencia,
+        "tensao": tensao,
+        "rpm": rpm,
+    }
+
+    motores.append(motor)
+    proximo_id += 1
+    print("Motor cadastrado com sucesso!")
+
+def listar_motores():
+    print("\n--- LISTA DE MOTORES CADASTRADOS ---")
+    if not motores:
+        print("Nenhum motor cadastrado no momento.")
+        return
+
+    for m in motores:
+        print(f"ID: {m['id']} | Modelo: {m['modelo']} | Potência: {m['potencia']} CV | Tensão: {m['tensao']} | RPM: {m['rpm']}")
+
+def buscar_motor():
+    print("\n--- BUSCAR MOTOR POR ID ---")
+    try:
+        id_busca = int(input("Digite o ID do motor: "))
+        for m in motores:
+            if m["id"] == id_busca:
+                print(f"Encontrado -> Modelo: {m['modelo']} | {m['potencia']} CV | {m['tensao']} | {m['rpm']} RPM")
+                return
+        print("Motor não encontrado.")
+    except ValueError:
+        print("Digite um número válido.")
+
+def excluir_motor():
+    print("\n--- EXCLUIR MOTOR ---")
+    try:
+        id_excluir = int(input("Digite o ID do motor para excluir: "))
+        for i, m in enumerate(motores):
+            if m["id"] == id_excluir:
+                removido = motores.pop(i)
+                print(f"Motor '{removido['modelo']}' removido!")
+                return
+        print("Motor não encontrado.")
+    except ValueError:
+        print("Digite um número válido.")
+
+def menu():
+    while True:
+        print("\n=== SISTEMA DE MOTORES ===")
+        print("1. Cadastrar | 2. Listar | 3. Buscar | 4. Excluir | 0. Sair")
+        opcao = input("Escolha: ")
+
+        if opcao == "1": cadastrar_motor()
+        elif opcao == "2": listar_motores()
+        elif opcao == "3": buscar_motor()
+        elif opcao == "4": excluir_motor()
+        elif opcao == "0": break
+        else: print("Opção inválida!")
+
+if __name__ == "__main__":
+    menu()</code></pre>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <p>Desenvolvido no <strong>CentroWEG • SENAI</strong> — Jaraguá do Sul, Santa Catarina</p>
+        </div>
+    </footer>
+
+</body>
+</html>
